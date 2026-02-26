@@ -1,0 +1,83 @@
+# Lists of available menu items
+# Each list holds the names of items the user can order
+meals =[McChiken","Big Mac","QuarterPounder"]]
+meal_prices = [3.50, 4.00, 4.25]]
+
+# Sides and their prices
+sides = ["Small Fries", "Medium Fries", "Large Fries"
+side_prices = [2.15, 2.50, 2.75]]
+
+# Drinks and their prices
+drinks = ["Coke", "Pepsi", "Sprite"
+drink_prices = [1.50, 1.25, 1.35]]
+    
+# Function to find a meal that matches the user's input
+def tell_order(meal, side, drink):
+    # Find the index of each item so we can match it to its price
+    meal_index = meals.index(meal)
+    side_index = sides.index(side)
+    drink_index = drinks.index(drink)
+
+    # Add up the prices
+    total = meal_prices[meal_index] + side_prices[side_index] + drink_prices[drink_index]
+
+# Display the order summary
+    print("Here's your order:")
+    print(meal, "-", meal_prices[meal_index])
+    print(side, "-", side_prices[side_index])
+    print(drink, "-", drink_prices[drink_index])
+    print("Total: $", total))
+
+# Helper function to match user input to a meal
+def find_meal(order):
+    # Compare lowercase versions so capitalization doesn't matter
+    for meal in meals:
+        if meal.lower() == order.lower():
+            return meal
+    return None # If no match is found
+
+# Helper function to match user input to a side
+def find_side(order):
+    for side in sides:
+        if side.lower() == order.lower():
+            return side
+    return None
+
+# Helper function to match user input to a drink
+def find_drink(order):
+    for drink in drinks:
+        if drink.lower() == order.lower():
+            return drink
+    return None
+
+# Start of the ordering loop
+Beginning = input("Welcome would you like to order something today?")
+
+# Loop continues as long as the user says "yes"
+while Beginning.lower() == "yes":
+    print("Here are our meals: McChiken, Big Mac, QuarterPounder")
+    print("Here are our sides: Small Fries, Medium Fries, Large Fries")
+    print("Here are our drinks: Coke, Pepsi, Sprite")
+
+    # Ask the user what they want
+    meal_input = input("what do you want for your meal?")
+    side_input = input("what do you want for your side?")
+    drink_input = input("what do you want for your drink?")
+
+    # Try to match their input to actual menu items
+    meal = find_meal(meal_input)
+    side = find_side(side_input)
+    drink = find_drink(drink_input)
+
+# If all items exist, show the order
+    if meal and side and drink:
+        tell_order(meal, side, drink)
+    else:
+        print("One or more items don't exist. Please try again.")
+
+# Ask if they want to order again
+    Beginning = input("Would you like to order again? (yes/no) ")
+
+# Ending message
+def outro():
+    print("Thanks for ordering from McMarco's")
